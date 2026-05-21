@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body { height: 100%; }
+body { @apply bg-slate-950 text-slate-100 antialiased font-sans; }
+
+::selection { background: rgba(99,102,241,0.35); color: #e0e7ff; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
+::-webkit-scrollbar-thumb { background: rgba(99,102,241,0.3); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(99,102,241,0.5); }
+
+@layer components {
+  .card { @apply rounded-xl border border-slate-800 bg-slate-900/80 backdrop-blur-sm shadow-card; }
+  .card-hover { @apply transition-all duration-300 hover:border-brand-500/40 hover:shadow-glow hover:-translate-y-0.5; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-950 disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-500 hover:shadow-glow focus:ring-brand-500 active:scale-[0.98]; }
+  .btn-secondary { @apply btn bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700; }
+  .btn-ghost { @apply btn text-slate-300 hover:bg-slate-800/60 hover:text-white; }
+  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-500 active:scale-[0.98]; }
+  .input { @apply w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm placeholder:text-slate-500 focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 transition-colors; }
+  .input-mono { @apply input font-mono; }
+  .label { @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-400; }
+  .badge { @apply inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide; }
+  .badge-todo        { @apply badge bg-slate-800 text-slate-300 ring-1 ring-slate-700; }
+  .badge-in_progress { @apply badge bg-blue-500/15 text-blue-300 ring-1 ring-blue-500/30; }
+  .badge-review      { @apply badge bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/30; }
+  .badge-done        { @apply badge bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30; }
+  .badge-low         { @apply badge bg-slate-800 text-slate-400; }
+  .badge-medium      { @apply badge bg-blue-500/15 text-blue-300; }
+  .badge-high        { @apply badge bg-amber-500/15 text-amber-300; }
+  .badge-urgent      { @apply badge bg-red-500/15 text-red-300; }
+  .stagger-fade > * { animation: fade-in 0.5s cubic-bezier(0.16,1,0.3,1) both; }
+  .stagger-fade > *:nth-child(1) { animation-delay: 0ms; }
+  .stagger-fade > *:nth-child(2) { animation-delay: 60ms; }
+  .stagger-fade > *:nth-child(3) { animation-delay: 120ms; }
+  .stagger-fade > *:nth-child(4) { animation-delay: 180ms; }
+  .stagger-fade > *:nth-child(5) { animation-delay: 240ms; }
+  .stagger-fade > *:nth-child(6) { animation-delay: 300ms; }
+}
